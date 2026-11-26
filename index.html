@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clima Agora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fundo animado: vídeo (se existir) e chuva desenhada em canvas -->
+  <video id="video-fundo" class="video-fundo" muted loop playsinline hidden aria-hidden="true"></video>
+  <canvas id="chuva" class="chuva" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header>
+      <h1>Clima Agora</h1>
+      <p class="subtitulo">Previsão do tempo de qualquer cidade do mundo</p>
+    </header>
+
+    <form id="form-busca" class="busca">
+      <label for="cidade" class="sr-only">Nome da cidade</label>
+      <input id="cidade" type="text" placeholder="Digite uma cidade, ex.: Fortaleza" autocomplete="off" required>
+      <button id="botao-buscar" type="submit">Buscar</button>
+    </form>
+
+    <div class="atalhos" id="atalhos">
+      <button type="button" data-cidade="São Paulo">São Paulo</button>
+      <button type="button" data-cidade="Rio de Janeiro">Rio de Janeiro</button>
+      <button type="button" data-cidade="Salvador">Salvador</button>
+      <button type="button" data-cidade="Lisboa">Lisboa</button>
+    </div>
+
+    <p id="mensagem" class="mensagem" role="status">Digite o nome de uma cidade para ver o clima.</p>
+
+    <section id="resultado" class="resultado" hidden>
+      <article class="atual">
+        <h2 id="local"></h2>
+        <div class="atual-principal">
+          <span id="icone" class="icone" aria-hidden="true"></span>
+          <span id="temperatura" class="temperatura"></span>
+        </div>
+        <p id="descricao" class="descricao"></p>
+        <ul class="detalhes">
+          <li><span>Sensação</span><strong id="sensacao"></strong></li>
+          <li><span>Umidade</span><strong id="umidade"></strong></li>
+          <li><span>Vento</span><strong id="vento"></strong></li>
+          <li><span>Chuva</span><strong id="chuva"></strong></li>
+        </ul>
+      </article>
+
+      <h3>Próximos dias</h3>
+      <div id="previsao" class="previsao"></div>
+    </section>
+
+    <footer>
+      Dados: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
